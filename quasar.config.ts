@@ -2,7 +2,9 @@
 // https://v2.quasar.dev/quasar-cli-vite/quasar-config-file
 
 import { defineConfig } from '#q-app/wrappers';
+import { fileURLToPath } from 'node:url';
 
+console.log(new URL('./src/css/quasar-complete.scss', import.meta.url));
 export default defineConfig((/* ctx */) => {
   return {
     // https://v2.quasar.dev/quasar-cli-vite/prefetch-feature
@@ -61,7 +63,11 @@ export default defineConfig((/* ctx */) => {
 
       // extendViteConf (viteConf) {},
       // viteVuePluginOptions: {},
-
+      alias: {
+        'quasar/dist/quasar.sass': fileURLToPath(
+          new URL('./src/css/quasar-custom.scss', import.meta.url),
+        ),
+      },
       vitePlugins: [
         [
           'vite-plugin-checker',
@@ -85,8 +91,6 @@ export default defineConfig((/* ctx */) => {
 
     // https://v2.quasar.dev/quasar-cli-vite/quasar-config-file#framework
     framework: {
-      config: {},
-
       // iconSet: 'material-icons', // Quasar icon set
       // lang: 'en-US', // Quasar language pack
 
